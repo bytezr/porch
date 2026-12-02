@@ -1,0 +1,54 @@
+# 面向 Linux NAS。macOS/Windows Docker Desktop 只能采集其 Linux VM。
+services:
+  porch:
+    build: .
+    image: porch:local
+    container_name: porch
+    restart: unless-stopped
+    pid: host
+    uts: host
+    network_mode: host
+    environment:
+      HOST_PROC: /host/proc
+      HOST_SYS: /host/sys
+      HOST_ETC: /host/etc
+    volumes:
+      - type: bind
+        source: /proc
+        target: /host/proc
+        read_only: true
+      - type: bind
+        source: /sys
+        target: /host/sys
+        read_only: true
+      - type: bind
+        source: /etc/os-release
+        target: /host/etc/os-release
+        read_only: true
+      # 这里只读挂载宿主机根目录，不递归暴露子挂载，单独挂载实际数据盘。
+      - type: bind
+        source: /
+        target: /host/root
+        read_only: true
+        bind:
+          recursive: disabled
+      - type: bind
+        source: ./config.docker.yaml
+        target: /app/config.yaml
+        read_only: true
+        bind:
+          create_host_path: false
+      # 配置数据盘时取消注释，并在 config.docker.yaml 中添加对应 storage：
+      # - /mnt/data:/host/mnt/data:ro
+      # SMART 可选：宿主机目录中每盘一个 smartctl -a -j JSON 文件。
+      # - /var/lib/porch/smart:/var/lib/porch/smart:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"

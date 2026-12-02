@@ -1,0 +1,63 @@
+# Linux NAS 容器配置。服务入口和 check_url 请按你的局域网修改。
+server:
+  listen: "0.0.0.0:7680"
+site:
+  title: Porch
+  subtitle: 数字生活，从这里开始。
+collector:
+  interval: 1s
+  history_minutes: 15
+  network_interface: ""
+services:
+  - id: immich
+    name: Immich
+    description: 珍藏每一个生活瞬间
+    url: http://nas.local:2283
+    icon: immich
+    category: 媒体
+    color: purple
+  - id: samba
+    name: 文件共享
+    description: 你的文件，触手可及
+    url: smb://nas.local
+    icon: folder
+    category: 存储
+    color: blue
+  - id: jellyfin
+    name: Jellyfin
+    description: 私人影院，随时开场
+    url: http://nas.local:8096
+    icon: jellyfin
+    category: 媒体
+    color: violet
+  - id: qbittorrent
+    name: qBittorrent
+    description: 安静下载，随心获取
+    url: http://nas.local:8080
+    icon: download
+    category: 工具
+    color: cyan
+  - id: home-assistant
+    name: Home Assistant
+    description: 把家的每一处连接起来
+    url: http://nas.local:8123
+    icon: home
+    category: 工具
+    color: sky
+  - id: portainer
+    name: Portainer
+    description: 容器世界，尽在掌握
+    url: http://nas.local:9000
+    icon: container
+    category: 工具
+    color: blue
+storage:
+  - name: 系统磁盘
+    path: /host/root
+    kind: system
+smart:
+  enabled: false
+  json_directory: /var/lib/porch/smart
+docker:
+  enabled: false
+  socket: /var/run/docker.sock

@@ -1,0 +1,10 @@
+.git
+.paradev
+.DS_Store
+bin
+dist
+web/node_modules
+web/dist
+config.local.yaml
+.env*
+coverage.out

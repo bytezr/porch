@@ -1,0 +1,23 @@
+name: Verify Porch
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: make install
+      - run: make web
+      - run: make check
+      - run: make test
+      - run: CGO_ENABLED=0 go build -trimpath -o bin/porch ./cmd/porch
+      - run: docker compose config --quiet

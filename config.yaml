@@ -1,0 +1,83 @@
+server:
+  listen: "127.0.0.1:7680"
+
+site:
+  title: Porch
+  subtitle: 数字生活，从这里开始。
+
+collector:
+  interval: 1s
+  history_minutes: 15
+  # 留空自动汇总物理网卡；可指定 enp3s0、eth0 等。
+  network_interface: ""
+
+# 将 nas.local 换成你的 NAS 地址。配置只在启动时读取。
+# check_url 留空表示不探测，显示「未检测」；HTTP 2xx/3xx 为在线。
+# 入口可以使用 smb://，健康探测仅支持 http:// 和 https://。
+services:
+  - id: immich
+    name: Immich
+    description: 珍藏每一个生活瞬间
+    url: http://nas.local:2283
+    icon: immich
+    category: 媒体
+    color: purple
+    check_url: ""
+  - id: samba
+    name: 文件共享
+    description: 你的文件，触手可及
+    url: smb://nas.local
+    icon: folder
+    category: 存储
+    color: blue
+  - id: jellyfin
+    name: Jellyfin
+    description: 私人影院，随时开场
+    url: http://nas.local:8096
+    icon: jellyfin
+    category: 媒体
+    color: violet
+  - id: qbittorrent
+    name: qBittorrent
+    description: 安静下载，随心获取
+    url: http://nas.local:8080
+    icon: download
+    category: 工具
+    color: cyan
+  - id: home-assistant
+    name: Home Assistant
+    description: 把家的每一处连接起来
+    url: http://nas.local:8123
+    icon: home
+    category: 工具
+    color: sky
+  - id: portainer
+    name: Portainer
+    description: 容器世界，尽在掌握
+    url: http://nas.local:9000
+    icon: container
+    category: 工具
+    color: blue
+
+storage:
+  - name: 系统磁盘
+    path: /
+    device: ""
+    kind: system
+  # Docker 中请同时配置对应只读挂载：
+  # - name: 数据仓库
+  #   path: /host/mnt/data
+  #   device: /dev/nvme0n1
+  #   kind: nvme
+
+# 推荐由宿主机定时生成 smartctl -a -j 输出，Porch 只读取 JSON。
+# 文件超过 15 分钟会标记为过期；不授予 Web 服务硬件访问权限。
+smart:
+  enabled: false
+  json_directory: /var/lib/porch/smart
+
+# 可选。挂载 Docker socket 等同于授予高权限；默认关闭。
+# Porch 仅调用 Docker 的容器列表读取接口。
+docker:
+  enabled: false
+  socket: /var/run/docker.sock

@@ -1,0 +1,30 @@
+node_modules/
+web/dist/
+dist/
+bin/
+.DS_Store
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+config.local.yaml
+config.local.yml
+config.*.local.yaml
+config.*.local.yml
+secrets/
+.secrets/
+.credentials/
+.ssh/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Agent state, logs and generated reports
+.paradev/
+.openai/
+*.log
+logs/
+coverage.out
+*.test

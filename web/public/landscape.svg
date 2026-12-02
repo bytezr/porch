@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1280" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c4d9e1"/><stop offset=".45" stop-color="#e5e9dc"/><stop offset="1" stop-color="#a0b7a0"/></linearGradient>
+    <linearGradient id="ridge" x2=".6" y2="1"><stop stop-color="#7e9c90"/><stop offset="1" stop-color="#4e7767"/></linearGradient>
+    <linearGradient id="near" x2=".5" y2="1"><stop stop-color="#507e6a"/><stop offset="1" stop-color="#254f40"/></linearGradient>
+    <radialGradient id="sun"><stop stop-color="#fff9df" stop-opacity=".9"/><stop offset="1" stop-color="#fffcdf" stop-opacity="0"/></radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="24"/></filter>
+    <filter id="mist"><feGaussianBlur stdDeviation="50"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".035"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#grain)">
+    <path fill="url(#sky)" d="M0 0h1920v1280H0z"/>
+    <ellipse fill="url(#sun)" cx="1430" cy="280" rx="650" ry="570"/>
+    <g filter="url(#blur)">
+      <path fill="#b4c8bf" d="M-100 730 180 390 380 570 610 350 900 660 1150 460 1410 650 1660 480 2020 710v670H-100z"/>
+      <path fill="#9eb6a8" d="M-150 850 270 480 520 700 850 510 1160 750 1500 580 2050 860v600H-150z"/>
+      <path fill="url(#ridge)" d="M-80 890c180-70 220-230 420-245s320 200 520 192 300-130 490-160 410 170 680 90v520H-80z"/>
+      <path fill="#769786" d="M-50 1050c280-200 380-180 610-140s300 90 550-10 410-240 860-110v580H-50z"/>
+      <path fill="url(#near)" d="M-100 990c260-130 510 170 770 90s420-170 680-110 370 10 670-110v520H-100z"/>
+    </g>
+    <g fill="#e8eee4" opacity=".35" filter="url(#mist)"><ellipse cx="420" cy="760" rx="700" ry="65"/><ellipse cx="1550" cy="880" rx="650" ry="65"/></g>
+  </g>
+</svg>
