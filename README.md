@@ -51,6 +51,45 @@ docker compose up -d --build
 
 Porch 没有登录体系，适合可信局域网；需要远程访问时请放在你现有的 VPN 或带身份验证的反向代理之后。进程名、内网 IP 等指标会提供给访问者。
 
+### 自动发布镜像到 GitHub
+
+`.github/workflows/ci.yml` 在校验通过后，通过 GitHub Actions 构建 `linux/amd64` 和 `linux/arm64` 镜像并发布到 GHCR。当前仓库的镜像地址为 `ghcr.io/bytezr/porch`，拉取时 Docker 自动选择适合宿主机的架构。
+
+| 触发方式 | 镜像标签 |
+| --- | --- |
+| 推送到 `main` | `latest`、`sha-<7 位提交号>` |
+| 推送版本标签 `v0.1.0` | `0.1.0`、`0.1` |
+| 推送版本标签 `v1.2.3` | `1.2.3`、`1.2`、`1` |
+| Actions 页面手动运行 | 根据所选引用生成标签 |
+
+`latest` 跟随 `main`，版本标签保留对应发布版本；预发布标签只生成完整预发布版本。PR 和其他分支的普通 push 只执行校验，不发布镜像。工作流只构建已提交并推送的代码，本地未提交文件不会进入镜像。
+
+工作流使用 GitHub 自动提供的 `GITHUB_TOKEN`，仅发布任务申请 `packages: write` 权限，不需要额外创建 PAT 或配置仓库 Secret。镜像带有源仓库、提交号和应用版本等 OCI 标签。GitHub 的认证与仓库关联方式见 [Container registry 文档](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)。
+
+提交并推送工作流后，后续每次 push 到 `main` 会自动发布。发布固定版本时执行：
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+首次发布的 GHCR 包默认是私有的。需要免登录拉取时，在 GitHub 的个人主页 **Packages → porch → Package settings → Change visibility** 中将包设为 Public；保留私有时，服务器需要使用具有 `read:packages` 权限的 PAT classic 登录 GHCR。设置方式见 [GitHub 包可见性文档](https://docs.github.com/en/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility)。
+
+服务器使用已发布镜像时，将 Compose 的 `image` 改为以下地址，并删除 `build` 配置，其余挂载和运行选项保留：
+
+```yaml
+services:
+  porch:
+    image: ghcr.io/bytezr/porch:0.1.0
+```
+
+```sh
+docker compose pull porch
+docker compose up -d --no-build porch
+```
+
+使用 `:latest` 可拉取 `main` 的最新构建；指定 `:0.1.0` 可固定发布版本。上述命令需在服务器主动执行，镜像发布工作流不包含服务器更新步骤。
+
 ### 服务入口
 
 编辑所用配置（本地 `config.yaml`，Compose `config.docker.yaml`）：

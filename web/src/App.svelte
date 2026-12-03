@@ -95,7 +95,10 @@
 <div class="wallpaper" aria-hidden="true"></div>
 <div class="app-shell" class:compact={portal.compact}>
   <header class="topbar">
-    <button class="brand" onclick={() => changeView('overview')} aria-label="Porch 首页"><span class="brand-mark"><svg width="30" height="31" viewBox="0 0 32 34" fill="none" aria-hidden="true"><path d="M3 14 16 3l13 11M7 12v18h18V12M13 30V19h6v11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>{system?.site.title || 'Porch'}<span class="brand-period">.</span></span></button>
+    <button class="brand" onclick={() => changeView('overview')} aria-label="Porch 首页">
+      <img class="brand-mark" src="/porch.svg" width="44" height="44" alt="" />
+      <span>{system?.site.title || 'Porch'}<span class="brand-period">.</span></span>
+    </button>
     <nav class="glass main-nav" aria-label="主导航">{#each nav as item}<button class:active={view === item.id} aria-current={view === item.id ? 'page' : undefined} onclick={() => changeView(item.id)}><item.icon size={16} strokeWidth={1.8} /><span>{item.label}</span></button>{/each}</nav>
     <div class="topbar-actions"><span class="connection-pill" class:live={portal.connection === 'live'}><span class="status-dot"></span>{portal.connection === 'live' ? '已连接到家' : portal.connection === 'connecting' ? '正在连接' : '连接中断'}</span><span class="topbar-divider"></span><button class="icon-button" aria-label={dark ? '切换到浅色主题' : '切换到深色主题'} onclick={() => setTheme(dark ? 'light' : 'dark')}>{#if dark}<Sun size={19} />{:else}<Moon size={19} />{/if}</button><button class="icon-button" aria-label="打开偏好设置" onclick={() => panel = 'settings'}><Settings2 size={19} /></button></div>
   </header>
